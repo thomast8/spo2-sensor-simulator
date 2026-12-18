@@ -20,7 +20,18 @@ The app is never shipped. It has its own bundle identifiers and shares no code o
 You need two devices: the simulator runs on a Mac or a second iPhone, and Nadir runs on your
 phone. See "Same phone" below for why one phone is not enough.
 
-On a Mac with Xcode and XcodeGen (`brew install xcodegen`):
+**Mac, ready-built:** download `SensorSimulator-macOS.zip` from the latest
+[release](https://github.com/thomast8/spo2-sensor-simulator/releases) and unzip it. It is ad-hoc
+signed, not notarized, so clear the download flag once before opening it, then allow Bluetooth:
+
+```sh
+xattr -dr com.apple.quarantine "Sensor Simulator.app" && open "Sensor Simulator.app"
+```
+
+Every push is tested and built by GitHub Actions; a `v*` tag publishes the release. The build
+needs a `BLUETOOTHENGINE_TOKEN` repository secret with read access to BluetoothEngine.
+
+**From source**, on a Mac with Xcode and XcodeGen (`brew install xcodegen`):
 
 ```sh
 cd App && xcodegen generate && open SensorSimulator.xcodeproj
