@@ -1,0 +1,61 @@
+# Debug tool, never shipped. `xcodegen generate` in this directory writes SensorSimulator.xcodeproj.
+name: SensorSimulator
+
+options:
+  bundleIdPrefix: com.thomastiotto.nadir
+  deploymentTarget:
+    iOS: "26.0"
+    macOS: "26.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "6.3"
+    SWIFT_STRICT_CONCURRENCY: complete
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    GENERATE_INFOPLIST_FILE: YES
+    INFOPLIST_KEY_CFBundleDisplayName: Sensor Simulator
+    INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription: >-
+      Sensor Simulator advertises a pretend pulse oximeter or heart-rate band so Nadir can connect
+      to it. Every reading it sends is invented.
+
+packages:
+  SensorSimulator:
+    path: ..
+
+targets:
+  SensorSimulator:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    dependencies:
+      - package: SensorSimulator
+        product: SensorSimulatorKit
+      - package: SensorSimulator
+        product: SensorSimulatorCheck
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.thomastiotto.nadir.sensorsimulator
+        TARGETED_DEVICE_FAMILY: "1"
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        # Thomas's team; a free Personal Team also works for a phone you own.
+        DEVELOPMENT_TEAM: 9W2YL9NTD6
+        CODE_SIGN_STYLE: Automatic
+
+  SensorSimulatorMac:
+    type: application
+    platform: macOS
+    sources: [Sources]
+    dependencies:
+      - package: SensorSimulator
+        product: SensorSimulatorKit
+      - package: SensorSimulator
+        product: SensorSimulatorCheck
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.thomastiotto.nadir.sensorsimulator.mac
+        PRODUCT_NAME: Sensor Simulator
+        # Signed to run locally: macOS grants Bluetooth to an ad-hoc signed app with a usage string.
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
+        ENABLE_HARDENED_RUNTIME: NO

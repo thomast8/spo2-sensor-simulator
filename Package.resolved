@@ -1,0 +1,23 @@
+{
+  "originHash" : "fb11d2605536803981aac1b59ac8823a42706a5103d08fc19512cb8817ced65f",
+  "pins" : [
+    {
+      "identity" : "bluetoothengine",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/thomast8/BluetoothEngine",
+      "state" : {
+        "revision" : "0cbbcddb29586f68957a250857cf71a77f0cc08a"
+      }
+    },
+    {
+      "identity" : "swift-argument-parser",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/apple/swift-argument-parser.git",
+      "state" : {
+        "revision" : "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+        "version" : "1.8.2"
+      }
+    }
+  ],
+  "version" : 3
+}
